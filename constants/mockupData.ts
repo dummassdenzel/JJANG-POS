@@ -26,229 +26,319 @@ export interface Sale {
 }
 
 export const PRODUCT_CATEGORIES = [
-  '김치류',
-  '라면/면류',
-  '음료',
-  '과자/스낵',
-  '냉동식품',
-  '생활용품',
-  '쌀/곡물',
-  '조미료/양념'
+  'Meals',
+  'Sides',
+  'Beverages',
+  'Noodles',
+  'Snacks',
+  'Frozen Foods',
+  'Household',
+  'Condiments'
 ];
 
 export const MOCKUP_PRODUCTS: Product[] = [
   // 김치류
   {
     id: '1',
-    name: 'Baechu Kimchi',
-    nameKorean: '배추김치',
-    price: 15.99,
-    category: '김치류',
-    image: '🥬',
-    description: 'Traditional napa cabbage kimchi',
+    name: 'Samgyup Combo',
+    nameKorean: '삼계탕',
+    price: 130.00,
+    category: 'Meals',
+    image: '',
+    description: 'Samgyup with Kimchi and Rice',
     inStock: true
   },
   {
     id: '2',
-    name: 'Kkakdugi',
-    nameKorean: '깍두기',
-    price: 12.99,
-    category: '김치류',
-    image: '🥕',
-    description: 'Cubed radish kimchi',
+    name: 'Bulgogi Combo',
+    nameKorean: '불고기',
+    price: 130.00,
+    category: 'Meals',
+    image: '',
+    description: 'Bulgogi with Kimchi and Rice',
     inStock: true
   },
   {
     id: '3',
-    name: 'Oisobagi',
-    nameKorean: '오이소박이',
-    price: 11.99,
-    category: '김치류',
-    image: '🥒',
-    description: 'Cucumber kimchi',
+    name: 'Ramyun Combo',
+    nameKorean: '라면',
+    price: 130.00,
+    category: 'Meals',
+    image: '',
+    description: 'Ramyun with Kimchi and Rice',
     inStock: true
   },
-
-  // 라면/면류
   {
     id: '4',
-    name: 'Shin Ramyun',
-    nameKorean: '신라면',
-    price: 2.99,
-    category: '라면/면류',
-    image: '🍜',
-    description: 'Spicy instant ramen',
+    name: 'Dongkasu Combo',
+    nameKorean: '돈까스',
+    price: 130.00,
+    category: 'Meals',
+    image: '',
+    description: 'Dongkasu with Kimchi and Rice',
     inStock: true
   },
   {
     id: '5',
-    name: 'Jin Ramyun',
-    nameKorean: '진라면',
-    price: 2.49,
-    category: '라면/면류',
-    image: '🍜',
-    description: 'Mild instant ramen',
+    name: 'Omurice',
+    nameKorean: '오므라이스',
+    price: 150.00,
+    category: 'Meals',
+    image: '',
+    description: 'Stir-fried rice covered with egg',
     inStock: true
   },
   {
     id: '6',
-    name: 'Chapagetti',
-    nameKorean: '짜파게티',
-    price: 3.99,
-    category: '라면/면류',
-    image: '🍝',
-    description: 'Black bean noodles',
+    name: 'Kimbap',
+    nameKorean: '떡볶이',
+    price: 120.90,
+    category: 'Meals',
+    image: '',
+    description: 'Traditional Rice Rolls',
     inStock: true
   },
-
-  // 음료
   {
     id: '7',
-    name: 'Coca Cola',
-    nameKorean: '코카콜라',
-    price: 1.99,
-    category: '음료',
-    image: '🥤',
-    description: 'Classic cola drink',
+    name: 'Kimchi',
+    nameKorean: '배추김치',
+    price: 50.00,
+    category: 'Sides',
+    image: '',
+    description: 'Traditional napa cabbage kimchi',
     inStock: true
   },
   {
     id: '8',
-    name: 'Sikhye',
-    nameKorean: '식혜',
-    price: 3.49,
-    category: '음료',
-    image: '🧊',
-    description: 'Sweet rice drink',
+    name: 'Nori Seaweed',
+    nameKorean: '김',
+    price: 20.00,
+    category: 'Sides',
+    image: '',
+    description: 'Nori Seaweed',
     inStock: true
   },
   {
     id: '9',
-    name: 'Makgeolli',
-    nameKorean: '막걸리',
-    price: 8.99,
-    category: '음료',
-    image: '🍶',
-    description: 'Traditional rice wine',
+    name: 'Tteokbokki',
+    nameKorean: '떡볶이',
+    price: 80.00,
+    category: 'Sides',
+    image: '',
+    description: 'Simmered rice cake',
     inStock: true
   },
-
-  // 과자/스낵
+  // Noodles
   {
     id: '10',
-    name: 'Honey Butter Chips',
-    nameKorean: '허니버터칩',
-    price: 4.99,
-    category: '과자/스낵',
-    image: '🍯',
-    description: 'Sweet and salty chips',
+    name: 'Buldak Carbonara',
+    nameKorean: '신라면',
+    price: 80,
+    category: 'Noodles',
+    image: '',
+    description: 'Spicy instant ramen',
     inStock: true
   },
   {
     id: '11',
-    name: 'Choco Pie',
-    nameKorean: '초코파이',
-    price: 2.99,
-    category: '과자/스낵',
-    image: '🍰',
-    description: 'Chocolate marshmallow cake',
+    name: 'Buldak Classic',
+    nameKorean: '신라면',
+    price: 80,
+    category: 'Noodles',
+    image: '',
+    description: 'Spicy instant ramen',
     inStock: true
   },
   {
     id: '12',
-    name: 'Seaweed Snacks',
-    nameKorean: '김부각',
-    price: 3.49,
-    category: '과자/스낵',
-    image: '🌊',
-    description: 'Crispy seaweed snacks',
+    name: 'Buldak Classic 2x Spicy',
+    nameKorean: '신라면',
+    price: 80,
+    category: 'Noodles',
+    image: '',
+    description: 'Spicy instant ramen',
     inStock: true
   },
-
-  // 냉동식품
   {
     id: '13',
-    name: 'Mandu',
-    nameKorean: '만두',
-    price: 6.99,
-    category: '냉동식품',
-    image: '🥟',
-    description: 'Korean dumplings',
+    name: 'Buldak Cheese',
+    nameKorean: '신라면',
+    price: 80,
+    category: 'Noodles',
+    image: '',
+    description: 'Spicy instant ramen',
     inStock: true
   },
   {
     id: '14',
-    name: 'Tteokbokki',
-    nameKorean: '떡볶이',
-    price: 5.99,
-    category: '냉동식품',
-    image: '🍢',
-    description: 'Spicy rice cakes',
+    name: 'Jin Ramyun',
+    nameKorean: '진라면',
+    price: 80,
+    category: 'Noodles',
+    image: '',
+    description: 'Mild instant ramen',
     inStock: true
   },
-
-  // 생활용품
   {
     id: '15',
-    name: 'Korean Soap',
-    nameKorean: '한국 비누',
-    price: 4.99,
-    category: '생활용품',
-    image: '🧼',
-    description: 'Traditional Korean soap',
-    inStock: true
-  },
-  {
-    id: '16',
-    name: 'Toothpaste',
-    nameKorean: '치약',
-    price: 3.99,
-    category: '생활용품',
-    image: '🦷',
-    description: 'Korean toothpaste',
+    name: 'Chapagetti',
+    nameKorean: '짜파게티',
+    price: 80,
+    category: 'Noodles',
+    image: '',
+    description: 'Black bean noodles',
     inStock: true
   },
 
-  // 쌀/곡물
+  // Beverages
+  {
+    id: '16',
+    name: 'Coca Cola',
+    nameKorean: '코카콜라',
+    price: 19.90,
+    category: 'Beverages',
+    image: '',
+    description: 'Classic cola drink',
+    inStock: true
+  },
   {
     id: '17',
-    name: 'Jasmine Rice',
-    nameKorean: '쌀',
-    price: 12.99,
-    category: '쌀/곡물',
-    image: '🍚',
-    description: 'Premium jasmine rice',
+    name: 'Soju',
+    nameKorean: '소주',
+    price: 80.00,
+    category: 'Beverages',
+    image: '',
+    description: 'Distilled alcoholic beverage',
     inStock: true
   },
   {
     id: '18',
+    name: 'Yakult',
+    nameKorean: '야쿠르트',
+    price: 40.00,
+    category: 'Beverages',
+    image: '',
+    description: 'Probiotic Yogurt Drink',
+    inStock: true
+  },
+  {
+    id: '19',
+    name: 'C2',
+    nameKorean: '씨투',
+    price: 40.00,
+    category: 'Beverages',
+    image: '',
+    description: 'Flavored tea drink',
+    inStock: true
+  },
+
+  // Snacks
+  {
+    id: '20',
+    name: 'Honey Butter Chips',
+    nameKorean: '허니버터칩',
+    price: 49.90,
+    category: 'Snacks',
+    image: '',
+    description: 'Sweet and salty chips',
+    inStock: true
+  },
+  {
+    id: '21',
+    name: 'Choco Pie',
+    nameKorean: '초코파이',
+    price: 29.90,
+    category: 'Snacks',
+    image: '',
+    description: 'Chocolate marshmallow cake',
+    inStock: true
+  },
+  {
+    id: '22',
+    name: 'Nori Seaweed',
+    nameKorean: '김부각',
+    price: 34.90,
+    category: 'Snacks',
+    image: '',
+    description: 'Crispy seaweed snacks',
+    inStock: true
+  },
+
+  // Frozen Foods
+  {
+    id: '23',
+    name: 'Frozen Mandu',
+    nameKorean: '만두',
+    price: 69.90,
+    category: 'Frozen Foods',
+    image: '',
+    description: 'Korean dumplings',
+    inStock: true
+  },
+  {
+    id: '24',
+    name: 'Frozen Tteokbokki',
+    nameKorean: '떡볶이',
+    price: 59.90,
+    category: 'Frozen Foods',
+    image: '',
+    description: 'Spicy rice cakes',
+    inStock: true
+  },
+
+  // Household Items
+  {
+    id: '25',
+    name: 'Ramyun Cooking Pot',
+    nameKorean: '한국 비누',
+    price: 49.90,
+    category: 'Household',
+    image: '',
+    description: 'Ramyun cooking pot',
+    inStock: true
+  },
+  {
+    id: '26',
+    name: 'Large Cooking Pot',
+    nameKorean: '치약',
+    price: 39.90,
+    category: 'Household',
+    image: '',
+    description: 'Large cooking pot',
+    inStock: true
+  },
+
+  // Rice & Grains
+  
+  {
+    id: '27',
     name: 'Black Rice',
     nameKorean: '흑미',
-    price: 15.99,
-    category: '쌀/곡물',
-    image: '🍚',
+    price: 159.90,
+    category: 'Rice & Grains',
+    image: '',
     description: 'Nutritious black rice',
     inStock: true
   },
 
-  // 조미료/양념
+  // Condiments
   {
-    id: '19',
+    id: '28',
     name: 'Gochujang',
     nameKorean: '고추장',
-    price: 7.99,
-    category: '조미료/양념',
-    image: '🌶️',
+    price: 79.90,
+    category: 'Condiments',
+    image: '',
     description: 'Korean red pepper paste',
     inStock: true
   },
   {
-    id: '20',
+    id: '29',
     name: 'Doenjang',
     nameKorean: '된장',
-    price: 6.99,
-    category: '조미료/양념',
-    image: '🥄',
+    price: 69.90,
+    category: 'Condiments',
+    image: '',
     description: 'Korean soybean paste',
     inStock: true
   }
@@ -258,34 +348,34 @@ export const MOCKUP_SALES: Sale[] = [
   {
     id: 'S001',
     items: [
-      { product: MOCKUP_PRODUCTS[0], quantity: 2, total: 31.98 },
-      { product: MOCKUP_PRODUCTS[3], quantity: 3, total: 8.97 }
+      { product: MOCKUP_PRODUCTS[0], quantity: 2, total: 319.80 },
+      { product: MOCKUP_PRODUCTS[3], quantity: 3, total: 89.70 }
     ],
-    total: 40.95,
+    total: 409.50,
     paymentMethod: 'cash',
     timestamp: new Date('2024-01-15T10:30:00'),
-    cashier: '김민수'
+    cashier: 'John Santos'
   },
   {
     id: 'S002',
     items: [
-      { product: MOCKUP_PRODUCTS[6], quantity: 2, total: 3.98 },
-      { product: MOCKUP_PRODUCTS[9], quantity: 1, total: 4.99 }
+      { product: MOCKUP_PRODUCTS[6], quantity: 2, total: 39.80 },
+      { product: MOCKUP_PRODUCTS[9], quantity: 1, total: 49.90 }
     ],
-    total: 8.97,
+    total: 89.70,
     paymentMethod: 'gcash',
     timestamp: new Date('2024-01-15T11:15:00'),
-    cashier: '이지은'
+    cashier: 'Maria Garcia'
   },
   {
     id: 'S003',
     items: [
-      { product: MOCKUP_PRODUCTS[12], quantity: 1, total: 6.99 },
-      { product: MOCKUP_PRODUCTS[18], quantity: 1, total: 7.99 }
+      { product: MOCKUP_PRODUCTS[12], quantity: 1, total: 69.90 },
+      { product: MOCKUP_PRODUCTS[18], quantity: 1, total: 79.90 }
     ],
-    total: 14.98,
+    total: 149.80,
     paymentMethod: 'qr',
     timestamp: new Date('2024-01-15T12:45:00'),
-    cashier: '박서준'
+    cashier: 'Pedro Cruz'
   }
 ];

@@ -1,13 +1,27 @@
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
+import PoppinsText from '@/components/PoppinsText';
+import { IconSymbol } from '@/components/ui/icon-symbol';
 import { CartItem, MOCKUP_PRODUCTS, Product, PRODUCT_CATEGORIES } from '@/constants/mockupData';
 import React, { useState } from 'react';
-import { Alert, Modal, ScrollView, StyleSheet, TextInput, TouchableOpacity } from 'react-native';
+import { Alert, Image, Modal, ScrollView, StatusBar, TextInput, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+// Category images mapping
+const CATEGORY_IMAGES = {
+  'Meals': require('@/assets/images/food-categories/meals.png'),
+  'Sides': require('@/assets/images/food-categories/sides.png'),
+  'Noodles': require('@/assets/images/food-categories/noodles.png'),
+  'Beverages': require('@/assets/images/food-categories/drinks.png'),
+  'Snacks': require('@/assets/images/food-categories/snacks.png'),
+  'Condiments': require('@/assets/images/food-categories/condiments.png'),
+  'Frozen Foods': require('@/assets/images/food-categories/frozen.png'),
+  'Household': require('@/assets/images/food-categories/household.png'),
+};
 
 export default function POSScreen() {
-  const [selectedCategory, setSelectedCategory] = useState('김치류');
+  const [selectedCategory, setSelectedCategory] = useState('Kimchi');
   const [cart, setCart] = useState<CartItem[]>([]);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [showCartModal, setShowCartModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredProducts = MOCKUP_PRODUCTS.filter(product => 
@@ -56,7 +70,7 @@ export default function POSScreen() {
   const processPayment = (method: 'cash' | 'gcash' | 'qr') => {
     Alert.alert(
       'Payment Successful!',
-      `Payment of $${getTotal().toFixed(2)} via ${method.toUpperCase()} completed.`,
+      `₱${getTotal().toFixed(2)} has been paid via ${method === 'cash' ? 'Cash' : method === 'gcash' ? 'GCash' : 'QR Scan'}.`,
       [
         {
           text: 'OK',
@@ -72,7 +86,7 @@ export default function POSScreen() {
   const clearCart = () => {
     Alert.alert(
       'Clear Cart',
-      'Are you sure you want to clear all items?',
+      'Are you sure you want to remove all items?',
       [
         { text: 'Cancel', style: 'cancel' },
         { text: 'Clear', style: 'destructive', onPress: () => setCart([]) }
@@ -81,142 +95,152 @@ export default function POSScreen() {
   };
 
   return (
-    <ThemedView style={styles.container}>
+    <SafeAreaView className="flex-1 bg-gray-50" edges={[]}>
+      <StatusBar barStyle="dark-content" backgroundColor="#eab308" />
       {/* Header */}
-      <ThemedView style={styles.header}>
-        <ThemedText type="title" style={styles.headerTitle}>JJANG POS</ThemedText>
-        <ThemedText type="subtitle" style={styles.headerSubtitle}>Korean Mart & Restaurant</ThemedText>
-      </ThemedView>
+      <View className="bg-yellow-500 pt-10 px-4 py-3">
+        <PoppinsText weight="bold" className="text-orange-700 text-3xl text-center">JJANG Sales</PoppinsText>
+        <PoppinsText weight="regular" className="text-orange-700 text-sm text-center">Korean Mart & Restaurant</PoppinsText>
+      </View>
 
-      <ThemedView style={styles.mainContent}>
-        {/* Left Side - Product Selection */}
-        <ThemedView style={styles.productSection}>
+      {/* Mobile Cart Summary - Fixed at top when items in cart */}
+      {cart.length > 0 && (
+        <View className="bg-white border-b border-gray-200 px-4 py-3">
+          <View className="flex-row justify-between items-center">
+            <View className="flex-row items-center">
+              <IconSymbol name="cart" size={20} color="#6B7280" />
+              <PoppinsText weight="semiBold" className="text-gray-800 ml-2">
+                {cart.length} item{cart.length !== 1 ? 's' : ''}
+              </PoppinsText>
+            </View>
+            <View className="flex-row items-center">
+              <PoppinsText weight="bold" className="text-orange-700 text-lg mr-3">
+                ₱{getTotal().toFixed(2)}
+              </PoppinsText>
+              <TouchableOpacity
+                onPress={() => setShowPaymentModal(true)}
+                className="bg-yellow-500 px-4 py-2 rounded-lg"
+              >
+                <PoppinsText weight="bold" className="text-orange-700 text-sm">Checkout</PoppinsText>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      )}
+
           {/* Search Bar */}
+      <View className="p-4 bg-white border-b border-gray-200">
+        <View className="flex-row items-center bg-gray-100 rounded-full px-3 py-1">
+          <IconSymbol name="magnifyingglass" size={20} color="#6B7280" />
           <TextInput
-            style={styles.searchBar}
+            className="flex-1 ml-2 text-gray-700"
             placeholder="Search products..."
             value={searchQuery}
             onChangeText={setSearchQuery}
-            placeholderTextColor="#666"
           />
+        </View>
+      </View>
 
-          {/* Category Tabs */}
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.categoryTabs}>
+      {/* Categories - Large Square Cards with Full Cover Images */}
+      <View className="bg-white border-b border-gray-200">
+        <ScrollView 
+          horizontal 
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 8 }}
+        >
             {PRODUCT_CATEGORIES.map(category => (
               <TouchableOpacity
                 key={category}
-                style={[
-                  styles.categoryTab,
-                  selectedCategory === category && styles.categoryTabActive
-                ]}
                 onPress={() => setSelectedCategory(category)}
-              >
-                <ThemedText style={[
-                  styles.categoryTabText,
-                  selectedCategory === category && styles.categoryTabTextActive
-                ]}>
+              className={`w-28 h-28 rounded-2xl mr-3 overflow-hidden ${
+                selectedCategory === category
+                  ? 'shadow-lg'
+                  : 'shadow-sm'
+              }`}
+              style={{
+                borderWidth: selectedCategory === category ? 3 : 1,
+                borderColor: selectedCategory === category 
+                  ? '#c2410c' 
+                  : '#E5E7EB'
+              }}
+            >
+              {CATEGORY_IMAGES[category as keyof typeof CATEGORY_IMAGES] ? (
+                <Image
+                  source={CATEGORY_IMAGES[category as keyof typeof CATEGORY_IMAGES]}
+                  className="w-full h-full"
+                  resizeMode="cover"
+                />
+              ) : (
+                <View className="w-full h-full bg-gray-200 items-center justify-center">
+                  <PoppinsText weight="regular" className="text-gray-400 text-2xl">📦</PoppinsText>
+                </View>
+              )}
+              
+              {/* Overlay for text */}
+              <View className="absolute bottom-0 left-0 right-0 bg-black/50 p-1">
+                <PoppinsText 
+                  weight="bold" 
+                  className="text-white text-xs text-center"
+                  numberOfLines={2}
+                >
                   {category}
-                </ThemedText>
+                </PoppinsText>
+              </View>
+              
               </TouchableOpacity>
             ))}
           </ScrollView>
+      </View>
 
-          {/* Product Grid */}
-          <ScrollView style={styles.productGrid}>
+      {/* Products Grid - Mobile Optimized */}
+      <ScrollView className="flex-1 p-4">
+        <View className="flex-row flex-wrap justify-between">
             {filteredProducts.map(product => (
               <TouchableOpacity
                 key={product.id}
-                style={styles.productCard}
                 onPress={() => addToCart(product)}
-              >
-                <ThemedText style={styles.productEmoji}>{product.image}</ThemedText>
-                <ThemedText style={styles.productName} numberOfLines={2}>
+              className="w-[48%] bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-3"
+              style={{
+                shadowColor: '#000',
+                shadowOffset: { width: 0, height: 1 },
+                shadowOpacity: 0.1,
+                shadowRadius: 2,
+                elevation: 2,
+              }}
+            >
+              <View className="w-16 h-16 bg-gray-100 rounded-lg items-center justify-center mb-3 mx-auto">
+                <PoppinsText weight="regular" className="text-2xl">{product.image}</PoppinsText>
+              </View>
+              <PoppinsText weight="semiBold" className="text-gray-800 text-sm mb-1 text-center" numberOfLines={2}>
+                {product.name}
+              </PoppinsText>
+              <PoppinsText weight="regular" className="text-gray-500 text-xs mb-3 text-center" numberOfLines={1}>
                   {product.nameKorean}
-                </ThemedText>
-                <ThemedText style={styles.productNameEnglish} numberOfLines={1}>
-                  {product.name}
-                </ThemedText>
-                <ThemedText style={styles.productPrice}>
-                  ${product.price.toFixed(2)}
-                </ThemedText>
+              </PoppinsText>
+              <PoppinsText weight="bold" className="text-blue-600 text-lg text-center">
+                ₱{product.price.toFixed(2)}
+              </PoppinsText>
               </TouchableOpacity>
             ))}
-          </ScrollView>
-        </ThemedView>
-
-        {/* Right Side - Cart */}
-        <ThemedView style={styles.cartSection}>
-          <ThemedView style={styles.cartHeader}>
-            <ThemedText type="subtitle" style={styles.cartTitle}>Order Summary</ThemedText>
-            {cart.length > 0 && (
-              <TouchableOpacity onPress={clearCart} style={styles.clearButton}>
-                <ThemedText style={styles.clearButtonText}>Clear</ThemedText>
-              </TouchableOpacity>
-            )}
-          </ThemedView>
-
-          <ScrollView style={styles.cartItems}>
-            {cart.length === 0 ? (
-              <ThemedText style={styles.emptyCart}>No items in cart</ThemedText>
-            ) : (
-              cart.map(item => (
-                <ThemedView key={item.product.id} style={styles.cartItem}>
-                  <ThemedView style={styles.cartItemInfo}>
-                    <ThemedText style={styles.cartItemName} numberOfLines={1}>
-                      {item.product.nameKorean}
-                    </ThemedText>
-                    <ThemedText style={styles.cartItemPrice}>
-                      ${item.product.price.toFixed(2)} each
-                    </ThemedText>
-                  </ThemedView>
-                  <ThemedView style={styles.cartItemControls}>
-                    <TouchableOpacity
-                      style={styles.quantityButton}
-                      onPress={() => updateQuantity(item.product.id, item.quantity - 1)}
-                    >
-                      <ThemedText style={styles.quantityButtonText}>-</ThemedText>
-                    </TouchableOpacity>
-                    <ThemedText style={styles.quantityText}>{item.quantity}</ThemedText>
-                    <TouchableOpacity
-                      style={styles.quantityButton}
-                      onPress={() => updateQuantity(item.product.id, item.quantity + 1)}
-                    >
-                      <ThemedText style={styles.quantityButtonText}>+</ThemedText>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={styles.removeButton}
-                      onPress={() => removeFromCart(item.product.id)}
-                    >
-                      <ThemedText style={styles.removeButtonText}>×</ThemedText>
-                    </TouchableOpacity>
-                  </ThemedView>
-                  <ThemedText style={styles.cartItemTotal}>
-                    ${item.total.toFixed(2)}
-                  </ThemedText>
-                </ThemedView>
-              ))
-            )}
+        </View>
           </ScrollView>
 
-          {/* Cart Total and Checkout */}
+      {/* Floating Cart Button - Only show when cart has items */}
           {cart.length > 0 && (
-            <ThemedView style={styles.cartFooter}>
-              <ThemedView style={styles.totalRow}>
-                <ThemedText type="subtitle" style={styles.totalLabel}>Total:</ThemedText>
-                <ThemedText type="subtitle" style={styles.totalAmount}>
-                  ${getTotal().toFixed(2)}
-                </ThemedText>
-              </ThemedView>
+        <View className="absolute bottom-4 right-4">
               <TouchableOpacity
-                style={styles.checkoutButton}
-                onPress={() => setShowPaymentModal(true)}
-              >
-                <ThemedText style={styles.checkoutButtonText}>Checkout</ThemedText>
+            onPress={() => setShowCartModal(true)}
+            className="bg-yellow-500 w-14 h-14 rounded-full items-center justify-center shadow-lg"
+          >
+            <IconSymbol name="cart" size={24} color="white" />
+            {cart.length > 0 && (
+              <View className="absolute -top-2 -right-2 bg-red-500 w-6 h-6 rounded-full items-center justify-center">
+                <PoppinsText weight="bold" className="text-white text-xs">{cart.length}</PoppinsText>
+              </View>
+            )}
               </TouchableOpacity>
-            </ThemedView>
+        </View>
           )}
-        </ThemedView>
-      </ThemedView>
 
       {/* Payment Modal */}
       <Modal
@@ -225,324 +249,144 @@ export default function POSScreen() {
         animationType="slide"
         onRequestClose={() => setShowPaymentModal(false)}
       >
-        <ThemedView style={styles.modalOverlay}>
-          <ThemedView style={styles.modalContent}>
-            <ThemedText type="subtitle" style={styles.modalTitle}>Select Payment Method</ThemedText>
-            <ThemedText style={styles.modalTotal}>Total: ${getTotal().toFixed(2)}</ThemedText>
+        <View className="flex-1 bg-black/50 justify-center items-center">
+          <View className="bg-white rounded-lg p-6 w-80">
+            <PoppinsText weight="bold" className="text-xl text-center mb-4">Select Payment Method</PoppinsText>
+            <PoppinsText weight="bold" className="text-lg text-center text-blue-600 mb-6">
+              Total ₱{getTotal().toFixed(2)}
+            </PoppinsText>
             
             <TouchableOpacity
-              style={styles.paymentButton}
+              className="bg-green-600 rounded-lg py-4 mb-3 items-center"
               onPress={() => processPayment('cash')}
             >
-              <ThemedText style={styles.paymentButtonText}>💵 Cash</ThemedText>
+              <PoppinsText weight="bold" className="text-white text-lg">💵 Cash</PoppinsText>
             </TouchableOpacity>
             
             <TouchableOpacity
-              style={styles.paymentButton}
+              className="bg-blue-600 rounded-lg py-4 mb-3 items-center"
               onPress={() => processPayment('gcash')}
             >
-              <ThemedText style={styles.paymentButtonText}>📱 GCash</ThemedText>
+              <PoppinsText weight="bold" className="text-white text-lg">📱 GCash</PoppinsText>
             </TouchableOpacity>
             
             <TouchableOpacity
-              style={styles.paymentButton}
+              className="bg-purple-600 rounded-lg py-4 mb-3 items-center"
               onPress={() => processPayment('qr')}
             >
-              <ThemedText style={styles.paymentButtonText}>📱 QR Scan</ThemedText>
+              <PoppinsText weight="bold" className="text-white text-lg">📱 QR Scan</PoppinsText>
             </TouchableOpacity>
             
             <TouchableOpacity
-              style={styles.cancelButton}
+              className="bg-gray-500 rounded-lg py-4 items-center"
               onPress={() => setShowPaymentModal(false)}
             >
-              <ThemedText style={styles.cancelButtonText}>Cancel</ThemedText>
+              <PoppinsText weight="bold" className="text-white text-lg">Cancel</PoppinsText>
             </TouchableOpacity>
-          </ThemedView>
-        </ThemedView>
+          </View>
+        </View>
       </Modal>
-    </ThemedView>
-  );
-}
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#f5f5f5',
-  },
-  header: {
-    padding: 20,
-    paddingTop: 60,
-    backgroundColor: '#2c3e50',
-    alignItems: 'center',
-  },
-  headerTitle: {
-    color: 'white',
-    fontSize: 28,
-    fontWeight: 'bold',
-  },
-  headerSubtitle: {
-    color: '#ecf0f1',
-    fontSize: 16,
-    marginTop: 4,
-  },
-  mainContent: {
-    flex: 1,
-    flexDirection: 'row',
-  },
-  productSection: {
-    flex: 2,
-    padding: 16,
-  },
-  searchBar: {
-    backgroundColor: 'white',
-    borderRadius: 8,
-    padding: 12,
-    marginBottom: 16,
-    fontSize: 16,
-    borderWidth: 1,
-    borderColor: '#ddd',
-  },
-  categoryTabs: {
-    marginBottom: 16,
-  },
-  categoryTab: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    marginRight: 8,
-    backgroundColor: 'white',
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: '#ddd',
-  },
-  categoryTabActive: {
-    backgroundColor: '#3498db',
-    borderColor: '#3498db',
-  },
-  categoryTabText: {
-    fontSize: 14,
-    color: '#666',
-  },
-  categoryTabTextActive: {
-    color: 'white',
-    fontWeight: 'bold',
-  },
-  productGrid: {
-    flex: 1,
-  },
-  productCard: {
-    backgroundColor: 'white',
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 12,
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  productEmoji: {
-    fontSize: 32,
-    marginBottom: 8,
-  },
-  productName: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    textAlign: 'center',
-    marginBottom: 4,
-  },
-  productNameEnglish: {
-    fontSize: 12,
-    color: '#666',
-    textAlign: 'center',
-    marginBottom: 8,
-  },
-  productPrice: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#27ae60',
-  },
-  cartSection: {
-    flex: 1,
-    backgroundColor: 'white',
-    borderLeftWidth: 1,
-    borderLeftColor: '#ddd',
-  },
-  cartHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: '#eee',
-  },
-  cartTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-  },
-  clearButton: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    backgroundColor: '#e74c3c',
-    borderRadius: 6,
-  },
-  clearButtonText: {
-    color: 'white',
-    fontSize: 12,
-    fontWeight: 'bold',
-  },
-  cartItems: {
-    flex: 1,
-    padding: 16,
-  },
-  emptyCart: {
-    textAlign: 'center',
-    color: '#666',
-    fontSize: 16,
-    marginTop: 50,
-  },
-  cartItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
-  },
-  cartItemInfo: {
-    flex: 1,
-  },
-  cartItemName: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    marginBottom: 4,
-  },
-  cartItemPrice: {
-    fontSize: 12,
-    color: '#666',
-  },
-  cartItemControls: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginHorizontal: 12,
-  },
-  quantityButton: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    backgroundColor: '#3498db',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  quantityButtonText: {
-    color: 'white',
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  quantityText: {
-    marginHorizontal: 12,
-    fontSize: 16,
-    fontWeight: 'bold',
-    minWidth: 20,
-    textAlign: 'center',
-  },
-  removeButton: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: '#e74c3c',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginLeft: 8,
-  },
-  removeButtonText: {
-    color: 'white',
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  cartItemTotal: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#27ae60',
-    minWidth: 60,
-    textAlign: 'right',
-  },
-  cartFooter: {
-    padding: 16,
-    borderTopWidth: 1,
-    borderTopColor: '#eee',
-  },
-  totalRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 16,
-  },
-  totalLabel: {
-    fontSize: 18,
-    fontWeight: 'bold',
-  },
-  totalAmount: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#27ae60',
-  },
-  checkoutButton: {
-    backgroundColor: '#27ae60',
-    borderRadius: 8,
-    padding: 16,
-    alignItems: 'center',
-  },
-  checkoutButtonText: {
-    color: 'white',
-    fontSize: 18,
-    fontWeight: 'bold',
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  modalContent: {
-    backgroundColor: 'white',
-    borderRadius: 12,
-    padding: 24,
-    width: '80%',
-    maxWidth: 300,
-  },
-  modalTitle: {
-    textAlign: 'center',
-    marginBottom: 16,
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  modalTotal: {
-    textAlign: 'center',
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#27ae60',
-    marginBottom: 24,
-  },
-  paymentButton: {
-    backgroundColor: '#3498db',
-    borderRadius: 8,
-    padding: 16,
-    marginBottom: 12,
-    alignItems: 'center',
-  },
-  paymentButtonText: {
-    color: 'white',
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  cancelButton: {
-    backgroundColor: '#95a5a6',
-    borderRadius: 8,
-    padding: 16,
-    alignItems: 'center',
-  },
-  cancelButtonText: {
-    color: 'white',
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-});
+      {/* Cart Modal - Mobile Friendly */}
+      <Modal
+        visible={showCartModal}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setShowCartModal(false)}
+      >
+        <View className="flex-1 bg-black/50">
+          <View className="flex-1 bg-white mt-20 rounded-t-3xl">
+            {/* Cart Header */}
+            <View className="p-4 border-b border-gray-200 flex-row justify-between items-center">
+              <PoppinsText weight="bold" className="text-lg text-gray-800">Order Summary</PoppinsText>
+              <View className="flex-row items-center">
+                {cart.length > 0 && (
+                  <TouchableOpacity onPress={clearCart} className="bg-red-500 px-3 py-1 rounded mr-3">
+                    <PoppinsText weight="bold" className="text-white text-sm">Clear</PoppinsText>
+                  </TouchableOpacity>
+                )}
+                <TouchableOpacity
+                  onPress={() => setShowCartModal(false)}
+                  className="w-8 h-8 bg-gray-200 rounded-full items-center justify-center"
+                >
+                  <PoppinsText weight="bold" className="text-gray-600">×</PoppinsText>
+                </TouchableOpacity>
+              </View>
+            </View>
+
+            {/* Cart Items */}
+            <ScrollView className="flex-1 p-4">
+              {cart.length === 0 ? (
+                <View className="flex-1 justify-center items-center py-20">
+                  <IconSymbol name="cart" size={48} color="#9CA3AF" />
+                  <PoppinsText weight="regular" className="text-gray-500 mt-4">No items in cart</PoppinsText>
+                </View>
+              ) : (
+                cart.map(item => (
+                  <View key={item.product.id} className="bg-gray-50 rounded-lg p-4 mb-3">
+                    <View className="flex-row items-center justify-between">
+                      <View className="flex-1">
+                        <PoppinsText weight="semiBold" className="text-gray-800" numberOfLines={1}>
+                          {item.product.name}
+                        </PoppinsText>
+                        <PoppinsText weight="regular" className="text-gray-500 text-sm">
+                          ₱{item.product.price.toFixed(2)} × {item.quantity}
+                        </PoppinsText>
+                      </View>
+                      <View className="flex-row items-center">
+                        <TouchableOpacity
+                          onPress={() => updateQuantity(item.product.id, item.quantity - 1)}
+                          className="w-8 h-8 bg-gray-200 rounded-full items-center justify-center"
+                        >
+                          <PoppinsText weight="bold" className="text-gray-600">-</PoppinsText>
+                        </TouchableOpacity>
+                        <PoppinsText weight="semiBold" className="mx-3">{item.quantity}</PoppinsText>
+                        <TouchableOpacity
+                          onPress={() => updateQuantity(item.product.id, item.quantity + 1)}
+                          className="w-8 h-8 bg-blue-600 rounded-full items-center justify-center"
+                        >
+                          <PoppinsText weight="bold" className="text-white">+</PoppinsText>
+                        </TouchableOpacity>
+                        <TouchableOpacity
+                          onPress={() => removeFromCart(item.product.id)}
+                          className="w-8 h-8 bg-red-500 rounded-full items-center justify-center ml-2"
+                        >
+                          <PoppinsText weight="bold" className="text-white">×</PoppinsText>
+                        </TouchableOpacity>
+                      </View>
+                    </View>
+                    <PoppinsText weight="bold" className="text-blue-600 text-right mt-2">
+                      ₱{item.total.toFixed(2)}
+                    </PoppinsText>
+                  </View>
+                ))
+              )}
+            </ScrollView>
+
+            {/* Cart Total and Checkout */}
+            {cart.length > 0 && (
+              <View className="p-4 border-t border-gray-200 bg-white">
+                <View className="flex-row justify-between items-center mb-4">
+                  <PoppinsText weight="bold" className="text-lg text-gray-800">Total</PoppinsText>
+                  <PoppinsText weight="bold" className="text-2xl text-blue-600">
+                    ₱{getTotal().toFixed(2)}
+                  </PoppinsText>
+                </View>
+                <TouchableOpacity
+                  onPress={() => {
+                    setShowCartModal(false);
+                    setShowPaymentModal(true);
+                  }}
+                  className="bg-blue-600 rounded-lg py-4 items-center"
+                >
+                  <PoppinsText weight="bold" className="text-white text-lg">Proceed to Checkout</PoppinsText>
+            </TouchableOpacity>
+              </View>
+            )}
+          </View>
+        </View>
+      </Modal>
+      </SafeAreaView>
+    );
+  }
+
