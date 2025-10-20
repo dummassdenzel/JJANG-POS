@@ -8,7 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 // Category images mapping
 const CATEGORY_IMAGES = {
   'All': null,
-  'Recently Bought': null,
+  'Recent': null,
   'Meals': require('@/assets/images/food-categories/meals.png'),
   'Sides': require('@/assets/images/food-categories/sides.png'),
   'Noodles': require('@/assets/images/food-categories/noodles.png'),
@@ -45,7 +45,7 @@ export default function POSScreen() {
     );
     if (!matchesSearch) return false;
     if (selectedCategory === 'All') return true;
-    if (selectedCategory === 'Recently Bought') return RECENT_PRODUCT_IDS.includes(product.id);
+    if (selectedCategory === 'Recent') return RECENT_PRODUCT_IDS.includes(product.id);
     return product.category === selectedCategory;
   });
 
@@ -183,28 +183,44 @@ export default function POSScreen() {
                   : '#E5E7EB'
               }}
             >
-              {CATEGORY_IMAGES[category as keyof typeof CATEGORY_IMAGES] ? (
-                <Image
-                  source={CATEGORY_IMAGES[category as keyof typeof CATEGORY_IMAGES]}
-                  className="w-full h-full"
-                  resizeMode="cover"
-                />
-              ) : (
-                <View className="w-full h-full bg-gray-200 items-center justify-center">
-                  <PoppinsText weight="regular" className="text-gray-400 text-xs">{category}</PoppinsText>
+              {['All', 'Recent'].includes(category) ? (
+                // Special categories: yellow background with bold Poppins label and icon
+                <View className="w-full h-full bg-yellow-500 items-center justify-center">
+                  <IconSymbol
+                    name={category === 'All' ? 'square.grid.2x2.fill' : 'clock.fill'}
+                    size={24}
+                    color="#c2410c"
+                    style={{ marginBottom: 4 }}
+                  />
+                  <PoppinsText weight="bold" className="text-orange-700 text-center px-2" numberOfLines={2}>
+                    {category}
+                  </PoppinsText>
                 </View>
+              ) : (
+                <>
+                  {CATEGORY_IMAGES[category as keyof typeof CATEGORY_IMAGES] ? (
+                    <Image
+                      source={CATEGORY_IMAGES[category as keyof typeof CATEGORY_IMAGES]}
+                      className="w-full h-full"
+                      resizeMode="cover"
+                    />
+                  ) : (
+                    <View className="w-full h-full bg-gray-200 items-center justify-center">
+                      <PoppinsText weight="regular" className="text-gray-400 text-xs">{category}</PoppinsText>
+                    </View>
+                  )}
+                  {/* Overlay for text */}
+                  <View className="absolute bottom-0 left-0 right-0 bg-black/50 p-1">
+                    <PoppinsText 
+                      weight="bold" 
+                      className="text-white text-xs text-center"
+                      numberOfLines={2}
+                    >
+                      {category}
+                    </PoppinsText>
+                  </View>
+                </>
               )}
-              
-              {/* Overlay for text */}
-              <View className="absolute bottom-0 left-0 right-0 bg-black/50 p-1">
-                <PoppinsText 
-                  weight="bold" 
-                  className="text-white text-xs text-center"
-                  numberOfLines={2}
-                >
-                  {category}
-                </PoppinsText>
-              </View>
               
               </TouchableOpacity>
             ))}

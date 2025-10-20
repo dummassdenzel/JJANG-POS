@@ -22,6 +22,9 @@ const MAPPING = {
   'cart.fill': 'shopping-cart',
   'magnifyingglass': 'search',
   'chart.bar.fill': 'bar-chart',
+  // Added for special categories in POS
+  'square.grid.2x2.fill': 'apps',
+  'clock.fill': 'history',
 } as IconMapping;
 
 /**
