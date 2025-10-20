@@ -133,7 +133,10 @@ export default function POSScreen() {
               </PoppinsText>
             </View>
             <View className="flex-row items-center">
-              <PoppinsText weight="bold" className="text-orange-700 text-lg mr-3">
+            <PoppinsText weight="bold" className="text-gray-500 text-xs mr-2">
+                Total: 
+              </PoppinsText>
+              <PoppinsText weight="bold" className="text-orange-700 text-xl mr-3">
                 ₱{getTotal().toFixed(2)}
               </PoppinsText>
               <TouchableOpacity
@@ -252,7 +255,7 @@ export default function POSScreen() {
               <PoppinsText weight="regular" className="text-gray-500 text-xs mb-3 text-center" numberOfLines={1}>
                   {product.nameKorean}
               </PoppinsText>
-              <PoppinsText weight="bold" className="text-blue-600 text-lg text-center">
+              <PoppinsText weight="bold" className="text-orange-700 text-lg text-center">
                 ₱{product.price.toFixed(2)}
               </PoppinsText>
               </TouchableOpacity>
@@ -287,7 +290,7 @@ export default function POSScreen() {
         <View className="flex-1 bg-black/50 justify-center items-center">
           <View className="bg-white rounded-lg p-6 w-80">
             <PoppinsText weight="bold" className="text-xl text-center mb-4">Select Payment Method</PoppinsText>
-            <PoppinsText weight="bold" className="text-lg text-center text-blue-600 mb-6">
+            <PoppinsText weight="bold" className="text-lg text-center text-orange-700 mb-6">
               Total ₱{getTotal().toFixed(2)}
             </PoppinsText>
             
@@ -295,25 +298,25 @@ export default function POSScreen() {
               className="bg-green-600 rounded-lg py-4 mb-3 items-center"
               onPress={() => processPayment('cash')}
             >
-              <PoppinsText weight="bold" className="text-white text-lg">💵 Cash</PoppinsText>
+              <View className="flex-row items-center">
+                <IconSymbol name="banknote.fill" size={20} color="#FFFFFF" />
+                <PoppinsText weight="bold" className="ml-2 text-white text-lg">Cash</PoppinsText>
+              </View>
             </TouchableOpacity>
             
             <TouchableOpacity
               className="bg-blue-600 rounded-lg py-4 mb-3 items-center"
               onPress={() => processPayment('gcash')}
             >
-              <PoppinsText weight="bold" className="text-white text-lg">📱 GCash</PoppinsText>
+              <View className="flex-row items-center">
+                <IconSymbol name="wallet.pass.fill" size={20} color="#FFFFFF" />
+                <PoppinsText weight="bold" className="ml-2 text-white text-lg">GCash</PoppinsText>
+              </View>
             </TouchableOpacity>
-            
+
+        
             <TouchableOpacity
-              className="bg-purple-600 rounded-lg py-4 mb-3 items-center"
-              onPress={() => processPayment('qr')}
-            >
-              <PoppinsText weight="bold" className="text-white text-lg">📱 QR Scan</PoppinsText>
-            </TouchableOpacity>
-            
-            <TouchableOpacity
-              className="bg-gray-500 rounded-lg py-4 items-center"
+              className="bg-gray-400 rounded-lg py-4 items-center"
               onPress={() => setShowPaymentModal(false)}
             >
               <PoppinsText weight="bold" className="text-white text-lg">Cancel</PoppinsText>

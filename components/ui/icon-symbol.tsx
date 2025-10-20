@@ -22,9 +22,13 @@ const MAPPING = {
   'cart.fill': 'shopping-cart',
   'magnifyingglass': 'search',
   'chart.bar.fill': 'bar-chart',
-  // Added for special categories in POS
   'square.grid.2x2.fill': 'apps',
   'clock.fill': 'history',
+  // Payment / wallet
+  'banknote.fill': 'attach-money',
+  'creditcard.fill': 'credit-card',
+  'wallet.pass.fill': 'account-balance-wallet',
+  
 } as IconMapping;
 
 /**

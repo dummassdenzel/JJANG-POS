@@ -76,7 +76,7 @@ export default function AnalyticsScreen() {
               <PoppinsText weight="regular" className="text-xs text-gray-500 text-center">Total Sales</PoppinsText>
             </View>
             <View className="w-[48%] items-center bg-white rounded-lg p-4 mb-3 shadow-sm">
-              <PoppinsText weight="bold" className="text-xl text-green-600 mb-1">
+              <PoppinsText weight="bold" className="text-xl text-orange-700 mb-1">
                 {totalTransactions}
               </PoppinsText>
               <PoppinsText weight="regular" className="text-xs text-gray-500 text-center">Transactions</PoppinsText>
@@ -88,7 +88,7 @@ export default function AnalyticsScreen() {
               <PoppinsText weight="regular" className="text-xs text-gray-500 text-center">Avg. Transaction</PoppinsText>
             </View>
             <View className="w-[48%] items-center bg-white rounded-lg p-4 mb-3 shadow-sm">
-              <PoppinsText weight="bold" className="text-xl text-blue-600 mb-1">
+              <PoppinsText weight="bold" className="text-xl text-orange-700 mb-1">
                 {MOCKUP_PRODUCTS.length}
               </PoppinsText>
               <PoppinsText weight="regular" className="text-xs text-gray-500 text-center">Total Products</PoppinsText>
