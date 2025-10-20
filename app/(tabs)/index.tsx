@@ -1,12 +1,14 @@
 import PoppinsText from '@/components/PoppinsText';
 import { IconSymbol } from '@/components/ui/icon-symbol';
-import { CartItem, MOCKUP_PRODUCTS, Product, PRODUCT_CATEGORIES } from '@/constants/mockupData';
+import { CartItem, MOCKUP_PRODUCTS, MOCKUP_SALES, Product, PRODUCT_CATEGORIES } from '@/constants/mockupData';
 import React, { useState } from 'react';
 import { Alert, Image, Modal, ScrollView, StatusBar, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 // Category images mapping
 const CATEGORY_IMAGES = {
+  'All': null,
+  'Recently Bought': null,
   'Meals': require('@/assets/images/food-categories/meals.png'),
   'Sides': require('@/assets/images/food-categories/sides.png'),
   'Noodles': require('@/assets/images/food-categories/noodles.png'),
@@ -17,18 +19,35 @@ const CATEGORY_IMAGES = {
   'Household': require('@/assets/images/food-categories/household.png'),
 };
 
+// Build categories with special groups
+const ALL_CATEGORIES = ['All', 'Recent', ...PRODUCT_CATEGORIES];
+
+// Compute recently bought product ids from recent sales (most recent first, unique)
+const RECENT_PRODUCT_IDS: string[] = Array.from(
+  new Set(
+    [...MOCKUP_SALES]
+      .sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime())
+      .flatMap((sale) => sale.items.map((it) => it.product.id))
+  )
+).slice(0, 24);
+
 export default function POSScreen() {
-  const [selectedCategory, setSelectedCategory] = useState('Kimchi');
+  const [selectedCategory, setSelectedCategory] = useState('All');
   const [cart, setCart] = useState<CartItem[]>([]);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [showCartModal, setShowCartModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
-  const filteredProducts = MOCKUP_PRODUCTS.filter(product => 
-    product.category === selectedCategory && 
-    (product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-     product.nameKorean.includes(searchQuery))
-  );
+  const filteredProducts = MOCKUP_PRODUCTS.filter(product => {
+    const matchesSearch = (
+      product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.nameKorean.includes(searchQuery)
+    );
+    if (!matchesSearch) return false;
+    if (selectedCategory === 'All') return true;
+    if (selectedCategory === 'Recently Bought') return RECENT_PRODUCT_IDS.includes(product.id);
+    return product.category === selectedCategory;
+  });
 
   const addToCart = (product: Product) => {
     setCart(prevCart => {
@@ -148,7 +167,7 @@ export default function POSScreen() {
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 8 }}
         >
-            {PRODUCT_CATEGORIES.map(category => (
+            {ALL_CATEGORIES.map(category => (
               <TouchableOpacity
                 key={category}
                 onPress={() => setSelectedCategory(category)}
@@ -172,7 +191,7 @@ export default function POSScreen() {
                 />
               ) : (
                 <View className="w-full h-full bg-gray-200 items-center justify-center">
-                  <PoppinsText weight="regular" className="text-gray-400 text-2xl">📦</PoppinsText>
+                  <PoppinsText weight="regular" className="text-gray-400 text-xs">{category}</PoppinsText>
                 </View>
               )}
               
@@ -194,7 +213,7 @@ export default function POSScreen() {
 
       {/* Products Grid - Mobile Optimized */}
       <ScrollView className="flex-1 p-4">
-        <View className="flex-row flex-wrap justify-between">
+        <View className="flex-row flex-wrap justify-between pb-8">
             {filteredProducts.map(product => (
               <TouchableOpacity
                 key={product.id}
